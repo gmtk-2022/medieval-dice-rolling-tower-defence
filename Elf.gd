@@ -1,7 +1,7 @@
 extends Node2D
 
 
-export (PackedScene) var Arrow
+signal fire(elf_position, target_position)
 
 
 var target
@@ -9,25 +9,26 @@ var can_fire = true
 
 
 func _process(_delta):
-	if (target != null):
+	if target != null:
+
 		look_at(target.global_position)
 		if (can_fire):
 			fire()
 
 
 func _on_ScanArea_area_entered(area):
-	target = area
+	if area.is_in_group("enemy"):
+		target = area
 
 
-func _on_ScanArea_area_exited(_area):
-	target = null
+func _on_ScanArea_area_exited(area):
+	if area.is_in_group("enemy"):
+		target = null
 
 
 func fire():
-	print("fire")
-	var arrow = Arrow.instance()
-	add_child(arrow)
-	arrow.look_at(target.global_position)
+	emit_signal("fire", position, target.global_position)
+	fire_cooldown()
 
 
 func fire_cooldown():

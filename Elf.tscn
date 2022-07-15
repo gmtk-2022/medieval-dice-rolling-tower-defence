@@ -1,15 +1,13 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=4 format=2]
 
 [ext_resource path="res://assets/art/Elf-Tower.png" type="Texture" id=1]
 [ext_resource path="res://Elf.gd" type="Script" id=2]
-[ext_resource path="res://Arrow.tscn" type="PackedScene" id=3]
 
 [sub_resource type="CircleShape2D" id=1]
-radius = 149.003
+radius = 144.031
 
 [node name="Elf" type="Node2D"]
 script = ExtResource( 2 )
-Arrow = ExtResource( 3 )
 
 [node name="Sprite" type="Sprite" parent="."]
 rotation = 3.14159
