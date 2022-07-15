@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://assets/art/test-map.png" type="Texture" id=1]
 [ext_resource path="res://EnemyFollow.tscn" type="PackedScene" id=2]
 [ext_resource path="res://Main.gd" type="Script" id=3]
 [ext_resource path="res://Path.gd" type="Script" id=4]
+[ext_resource path="res://Elf.tscn" type="PackedScene" id=5]
 
 [sub_resource type="Curve2D" id=1]
 _data = {
@@ -27,5 +28,8 @@ position = Vector2( 1, 0 )
 curve = SubResource( 1 )
 script = ExtResource( 4 )
 EnemyFollow = ExtResource( 2 )
+
+[node name="Elf" parent="." instance=ExtResource( 5 )]
+position = Vector2( 870, 268 )
 
 [connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_EnemySpawnTimer_timeout"]
