@@ -8,9 +8,8 @@ var target
 var can_fire = true
 
 
-func _process(_delta):
+func _physics_process(_delta):
 	if target != null:
-
 		look_at(target.global_position)
 		if (can_fire):
 			fire()

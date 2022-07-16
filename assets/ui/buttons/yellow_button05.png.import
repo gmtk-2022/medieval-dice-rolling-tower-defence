@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/Dwarf-Front.png-757915b20378766b7feb7edbd2147d78.stex"
+path="res://.import/yellow_button05.png-0e72bc1acc9313c36c6002e80056b106.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/Dwarf-Front.png"
-dest_files=[ "res://.import/Dwarf-Front.png-757915b20378766b7feb7edbd2147d78.stex" ]
+source_file="res://assets/ui/buttons/yellow_button05.png"
+dest_files=[ "res://.import/yellow_button05.png-0e72bc1acc9313c36c6002e80056b106.stex" ]
 
 [params]
 

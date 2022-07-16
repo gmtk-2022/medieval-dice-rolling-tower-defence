@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/Elf-Tower.png-43c1e960bdad904bc7a326e1ea2d108f.stex"
+path="res://.import/icon.png-eda7452b7a5ee18ae53c95975f50562f.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/Elf-Tower.png"
-dest_files=[ "res://.import/Elf-Tower.png-43c1e960bdad904bc7a326e1ea2d108f.stex" ]
+source_file="res://enemies/icon.png"
+dest_files=[ "res://.import/icon.png-eda7452b7a5ee18ae53c95975f50562f.stex" ]
 
 [params]
 

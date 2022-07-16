@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/test-map.png-c00af5aa6a944c123b3f71b96d7811b4.stex"
+path="res://.import/yellow_button12.png-1c2d787b11d7dd5276ea1610647e1e6e.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/test-map.png"
-dest_files=[ "res://.import/test-map.png-c00af5aa6a944c123b3f71b96d7811b4.stex" ]
+source_file="res://assets/ui/buttons/yellow_button12.png"
+dest_files=[ "res://.import/yellow_button12.png-1c2d787b11d7dd5276ea1610647e1e6e.stex" ]
 
 [params]
 
