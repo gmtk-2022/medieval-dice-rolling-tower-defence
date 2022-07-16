@@ -4,6 +4,8 @@ extends Node2D
 export (PackedScene) var Elf
 export (PackedScene) var Dwarf
 
+export (PackedScene) var EnemyFollow
+
 
 var map_node
 
@@ -12,11 +14,15 @@ var build_valid = false
 var build_location
 var build_type
 
+var current_wave = 0
+var enemies_in_wave = 0
+
 
 func _ready():
 	map_node = $Map1
 	for i in get_tree().get_nodes_in_group("build_buttons"):
 		i.connect("pressed", self, "initiate_build_mode", [i.get_name()])
+	start_next_wave()
 
 
 func _process(delta):
@@ -32,11 +38,38 @@ func _unhandled_input(event):
 		cancel_build_mode()
 
 
+##
+## Wave Functions
+##
+func start_next_wave():
+	var wave_data = get_wave_data()
+	yield(get_tree().create_timer(0.2), "timeout") # padding between waves
+	spawn_enemies(wave_data)
+
+
+func get_wave_data():
+	var wave_data = [0.8, 0.3] # two enemies, and their spawn delay
+	current_wave += 1
+	enemies_in_wave = wave_data.size()
+	return wave_data
+
+
+func spawn_enemies(wave_data):
+	for i in wave_data:
+		var new_enemy = EnemyFollow.instance()
+		map_node.get_node("Path").add_child(new_enemy, true)
+		yield(get_tree().create_timer(0.7), "timeout")
+
+
+##
+## Building Functions
+## 
+
 func initiate_build_mode(tower_type):
 	build_type = tower_type
 	build_mode = true
 	$UI.set_tower_preview(build_type, get_global_mouse_position())
-	
+
 
 func update_tower_preview():
 	var mouse_position = get_global_mouse_position()
