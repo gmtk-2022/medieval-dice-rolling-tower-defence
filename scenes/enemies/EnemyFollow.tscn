@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://scenes/enemies/EnemyFollow.gd" type="Script" id=1]
+[ext_resource path="res://scenes/enemies/Enemy.tscn" type="PackedScene" id=2]
+
+[node name="EnemyFollow" type="PathFollow2D"]
+loop = false
+script = ExtResource( 1 )
+run_speed = 200
+
+[node name="Enemy" parent="." instance=ExtResource( 2 )]
