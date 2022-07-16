@@ -5,7 +5,7 @@ signal damage_town(damage)
 
 
 var run_speed = 100
-var attack_damage = 1
+var attack_damage = 20
 
 
 func _physics_process(delta):

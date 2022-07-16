@@ -2,9 +2,14 @@ extends Node
 
 
 export (PackedScene) var GameScene
+export (PackedScene) var MainMenu
 
 
 func _ready():
+	load_main_menu()
+
+
+func load_main_menu():
 	$MainMenu/M/VB/NewGame.connect("pressed", self, "on_new_game_pressed")
 	$MainMenu/M/VB/Quit.connect("pressed", self, "on_quit_pressed")
 
@@ -12,8 +17,16 @@ func _ready():
 func on_new_game_pressed():
 	$MainMenu.queue_free()
 	var game_scene = GameScene.instance()
+	game_scene.connect("game_finished", self, "on_game_finished")
 	add_child(game_scene)
 
 
 func on_quit_pressed():
 	get_tree().quit()
+
+
+func on_game_finished(result):
+	get_node("GameScene").queue_free()
+	var main_menu = MainMenu.instance()
+	add_child(main_menu)
+	load_main_menu()
