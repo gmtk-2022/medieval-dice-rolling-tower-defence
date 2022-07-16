@@ -9,7 +9,6 @@ radius = 33.0606
 [node name="Enemy" type="PathFollow2D"]
 loop = false
 script = ExtResource( 1 )
-run_speed = 200
 
 [node name="EnemyArea" type="Area2D" parent="." groups=["enemy"]]
 

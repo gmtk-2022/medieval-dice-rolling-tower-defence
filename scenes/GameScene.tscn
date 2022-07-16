@@ -33,7 +33,7 @@ font_data = SubResource( 1 )
 script = ExtResource( 5 )
 Elf = ExtResource( 7 )
 Dwarf = ExtResource( 8 )
-EnemyFollow = ExtResource( 9 )
+Enemy = ExtResource( 9 )
 
 [node name="Map1" parent="." instance=ExtResource( 1 )]
 
@@ -131,11 +131,13 @@ margin_right = 1856.0
 margin_bottom = 45.0
 rect_min_size = Vector2( 400, 30 )
 size_flags_vertical = 4
-value = 50.0
+value = 100.0
 texture_under = ExtResource( 10 )
 texture_progress = ExtResource( 10 )
 tint_under = Color( 0.22905, 0.22905, 0.254285, 1 )
 tint_progress = Color( 0.203922, 0.898039, 0.278431, 1 )
+
+[node name="Tween" type="Tween" parent="UI/HUD/InfoBar/H/HealthBar"]
 
 [node name="Control" type="Control" parent="UI/HUD/InfoBar/H"]
 margin_left = 1860.0

@@ -1,13 +1,18 @@
 extends PathFollow2D
 
 
-export var run_speed = 100
+signal damage_town(damage)
 
 
-func _process(delta):
+var run_speed = 100
+var attack_damage = 1
+
+
+func _physics_process(delta):
 	set_offset(get_offset() + run_speed * delta)
 	
 	if (unit_offset == 1):
+		emit_signal("damage_town", attack_damage)
 		queue_free()
 
 
