@@ -42,13 +42,13 @@ func update_tower_preview():
 	var mouse_position = get_global_mouse_position()
 	var current_tile = map_node.get_node("TowerExclusion").world_to_map(mouse_position)
 	var tile_position =  map_node.get_node("TowerExclusion").map_to_world(current_tile)
+	build_location = tile_position + map_node.get_node("Ground").cell_size/2
 	
 	if map_node.get_node("TowerExclusion").get_cellv(current_tile) == -1:
-		$UI.update_tower_preview(tile_position, "ad54ff3c")
+		$UI.update_tower_preview(build_location, "ad54ff3c")
 		build_valid = true
-		build_location = tile_position
 	else:
-		$UI.update_tower_preview(tile_position, "adff4545")
+		$UI.update_tower_preview(build_location, "adff4545")
 		build_valid = false
 
 
