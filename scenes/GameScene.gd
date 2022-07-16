@@ -11,6 +11,7 @@ var map_node
 
 var build_mode = false
 var build_valid = false
+var build_tile
 var build_location
 var build_type
 
@@ -80,6 +81,7 @@ func update_tower_preview():
 	if map_node.get_node("TowerExclusion").get_cellv(current_tile) == -1:
 		$UI.update_tower_preview(build_location, "ad54ff3c")
 		build_valid = true
+		build_tile = current_tile
 	else:
 		$UI.update_tower_preview(build_location, "adff4545")
 		build_valid = false
@@ -101,4 +103,5 @@ func verify_and_build():
 		
 		new_tower.position = build_location
 		map_node.get_node("Towers").add_child(new_tower, true)
+		map_node.get_node("TowerExclusion").set_cellv(build_tile, 2)
 		new_tower.connect("fire", map_node, "_on_Elf_fire")
