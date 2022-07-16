@@ -8,7 +8,7 @@
 [ext_resource path="res://scenes/UI.gd" type="Script" id=6]
 [ext_resource path="res://scenes/towers/elf/Elf.tscn" type="PackedScene" id=7]
 [ext_resource path="res://scenes/towers/dwarf/Dwarf.tscn" type="PackedScene" id=8]
-[ext_resource path="res://scenes/enemies/EnemyFollow.tscn" type="PackedScene" id=9]
+[ext_resource path="res://scenes/enemies/Enemy.tscn" type="PackedScene" id=9]
 [ext_resource path="res://assets/ui/health-bar.png" type="Texture" id=10]
 [ext_resource path="res://assets/environment/medievalStructure_19.png" type="Texture" id=11]
 
@@ -33,7 +33,7 @@ font_data = SubResource( 1 )
 script = ExtResource( 5 )
 Elf = ExtResource( 7 )
 Dwarf = ExtResource( 8 )
-EnemyFollow = ExtResource( 9 )
+Enemy = ExtResource( 9 )
 
 [node name="Map1" parent="." instance=ExtResource( 1 )]
 

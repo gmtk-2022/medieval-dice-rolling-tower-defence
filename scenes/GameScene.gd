@@ -4,7 +4,7 @@ extends Node2D
 export (PackedScene) var Elf
 export (PackedScene) var Dwarf
 
-export (PackedScene) var EnemyFollow
+export (PackedScene) var Enemy
 
 
 var map_node
@@ -17,6 +17,8 @@ var build_type
 
 var current_wave = 0
 var enemies_in_wave = 0
+
+var town_position
 
 
 func _ready():
@@ -57,8 +59,8 @@ func get_wave_data():
 
 func spawn_enemies(wave_data):
 	for i in wave_data:
-		var new_enemy = EnemyFollow.instance()
-		map_node.get_node("Path").add_child(new_enemy, true)
+		var new_enemy = Enemy.instance()
+		map_node.get_node("Enemies").add_child(new_enemy, true)
 		yield(get_tree().create_timer(0.7), "timeout")
 
 
