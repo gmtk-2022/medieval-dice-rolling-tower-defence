@@ -49,7 +49,7 @@ func start_next_wave():
 
 
 func get_wave_data():
-	var wave_data = [0.8, 0.3] # two enemies, and their spawn delay
+	var wave_data = [0.8, 0.3, 0.8, 0.3, 0.8, 0.3, 0.8, 0.3, 0.8, 0.3] # two enemies, and their spawn delay
 	current_wave += 1
 	enemies_in_wave = wave_data.size()
 	return wave_data
