@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=15 format=2]
 
 [ext_resource path="res://scenes/maps/Map1.tscn" type="PackedScene" id=1]
 [ext_resource path="res://assets/towers/Elf-Front-1.png.png" type="Texture" id=2]
@@ -9,6 +9,25 @@
 [ext_resource path="res://scenes/towers/elf/Elf.tscn" type="PackedScene" id=7]
 [ext_resource path="res://scenes/towers/dwarf/Dwarf.tscn" type="PackedScene" id=8]
 [ext_resource path="res://scenes/enemies/EnemyFollow.tscn" type="PackedScene" id=9]
+[ext_resource path="res://assets/ui/health-bar.png" type="Texture" id=10]
+[ext_resource path="res://assets/environment/medievalStructure_19.png" type="Texture" id=11]
+
+[sub_resource type="DynamicFontData" id=1]
+font_path = "res://assets/fonts/kenvector_future_thin.ttf"
+
+[sub_resource type="DynamicFont" id=2]
+size = 50
+outline_size = 1
+outline_color = Color( 0, 0, 0, 0.356863 )
+use_filter = true
+font_data = SubResource( 1 )
+
+[sub_resource type="DynamicFont" id=3]
+size = 36
+outline_size = 1
+outline_color = Color( 0, 0, 0, 0.356863 )
+use_filter = true
+font_data = SubResource( 1 )
 
 [node name="GameScene" type="Node2D"]
 script = ExtResource( 5 )
@@ -67,3 +86,59 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 texture = ExtResource( 4 )
 expand = true
+
+[node name="InfoBar" type="ColorRect" parent="UI/HUD"]
+self_modulate = Color( 0, 0, 0, 0.470588 )
+anchor_right = 1.0
+rect_min_size = Vector2( 0, 60 )
+
+[node name="H" type="HBoxContainer" parent="UI/HUD/InfoBar"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="DollarSymbol" type="Label" parent="UI/HUD/InfoBar/H"]
+margin_right = 120.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 120, 60 )
+custom_fonts/font = SubResource( 2 )
+text = "$"
+align = 2
+valign = 1
+
+[node name="Money" type="Label" parent="UI/HUD/InfoBar/H"]
+margin_left = 124.0
+margin_right = 244.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 120, 60 )
+custom_fonts/font = SubResource( 3 )
+text = "100"
+align = 2
+valign = 1
+
+[node name="HealthIcon" type="TextureRect" parent="UI/HUD/InfoBar/H"]
+margin_left = 1392.0
+margin_right = 1452.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 60, 60 )
+size_flags_horizontal = 10
+texture = ExtResource( 11 )
+expand = true
+
+[node name="HealthBar" type="TextureProgress" parent="UI/HUD/InfoBar/H"]
+margin_left = 1456.0
+margin_top = 15.0
+margin_right = 1856.0
+margin_bottom = 45.0
+rect_min_size = Vector2( 400, 30 )
+size_flags_vertical = 4
+value = 50.0
+texture_under = ExtResource( 10 )
+texture_progress = ExtResource( 10 )
+tint_under = Color( 0.22905, 0.22905, 0.254285, 1 )
+tint_progress = Color( 0.203922, 0.898039, 0.278431, 1 )
+
+[node name="Control" type="Control" parent="UI/HUD/InfoBar/H"]
+margin_left = 1860.0
+margin_right = 1920.0
+margin_bottom = 60.0
+rect_min_size = Vector2( 60, 0 )
