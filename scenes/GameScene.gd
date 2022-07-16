@@ -64,9 +64,11 @@ func spawn_enemies(wave_data):
 
 ##
 ## Building Functions
-## 
+##
 
 func initiate_build_mode(tower_type):
+	if build_mode:
+		cancel_build_mode()
 	build_type = tower_type
 	build_mode = true
 	$UI.set_tower_preview(build_type, get_global_mouse_position())
@@ -90,7 +92,7 @@ func update_tower_preview():
 func cancel_build_mode():
 	build_mode = false
 	build_valid = false
-	get_node("UI/TowerPreview").queue_free()
+	get_node("UI/TowerPreview").free()
 
 
 func verify_and_build():
@@ -103,5 +105,5 @@ func verify_and_build():
 		
 		new_tower.position = build_location
 		map_node.get_node("Towers").add_child(new_tower, true)
-		map_node.get_node("TowerExclusion").set_cellv(build_tile, 2)
+		map_node.get_node("TowerExclusion").set_cellv(build_tile, 2) # Tile 2 is sand
 		new_tower.connect("fire", map_node, "_on_Elf_fire")
