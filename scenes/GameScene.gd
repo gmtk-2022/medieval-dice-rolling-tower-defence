@@ -68,3 +68,4 @@ func verify_and_build():
 		
 		new_tower.position = build_location
 		map_node.get_node("Towers").add_child(new_tower, true)
+		new_tower.connect("fire", map_node, "_on_Elf_fire")
