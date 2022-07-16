@@ -100,10 +100,10 @@ func verify_and_build():
 		var new_tower
 		if build_type == "Elf":
 			new_tower = Elf.instance()
+			new_tower.connect("fire", map_node, "_on_Elf_fire")
 		elif build_type == "Dwarf":
 			new_tower = Dwarf.instance()
 		
 		new_tower.position = build_location
 		map_node.get_node("Towers").add_child(new_tower, true)
 		map_node.get_node("TowerExclusion").set_cellv(build_tile, 2) # Tile 2 is sand
-		new_tower.connect("fire", map_node, "_on_Elf_fire")
