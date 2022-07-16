@@ -10,6 +10,7 @@ radius = 144.031
 script = ExtResource( 2 )
 
 [node name="Sprite" type="Sprite" parent="."]
+position = Vector2( 64, 64 )
 rotation = 3.14159
 texture = ExtResource( 1 )
 
@@ -17,6 +18,7 @@ texture = ExtResource( 1 )
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ScanArea"]
+position = Vector2( 72, 64 )
 shape = SubResource( 1 )
 
 [node name="FireCooldown" type="Timer" parent="."]
