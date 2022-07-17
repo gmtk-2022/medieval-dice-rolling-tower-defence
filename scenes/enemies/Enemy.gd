@@ -18,7 +18,6 @@ func _ready():
 	print(starting_tile)
 	position = map_node.get_node("Ground").map_to_world(starting_tile) #+ map_node.get_node("Ground").cell_size/2
 	
-	print(position)
 	# go to town TODO pathfinding?
 	path = map_node.get_node("TowerExclusion").getAStarPath(position, town_position)
 	pathCur = 0

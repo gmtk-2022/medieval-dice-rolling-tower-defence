@@ -1,8 +1,6 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://scenes/maps/Map1.gd" type="Script" id=1]
-[ext_resource path="res://scenes/enemies/EnemyFollow.tscn" type="PackedScene" id=2]
-[ext_resource path="res://scenes/maps/Path.gd" type="Script" id=3]
 [ext_resource path="res://scenes/towers/elf/Arrow.tscn" type="PackedScene" id=4]
 [ext_resource path="res://scenes/maps/TowerExclusion.gd" type="Script" id=5]
 [ext_resource path="res://assets/environment/medieval_tilesheet.png" type="Texture" id=7]
@@ -106,11 +104,6 @@
 0/shapes = [  ]
 0/z_index = 0
 
-[sub_resource type="Curve2D" id=1]
-_data = {
-"points": PoolVector2Array( 0, 0, 0, 0, -1598, 569, 0, 0, 0, 0, -1288, 567, 0, 0, 0, 0, -1285, 189, 0, 0, 0, 0, -1030, 192, 0, 0, 0, 0, -1019, 570, 0, 0, 0, 0, -771, 569, 0, 0, 0, 0, -777, 326, 0, 0, 0, 0, -514, 320, 0, 0, 0, 0, -511, 517 )
-}
-
 [node name="Map1" type="Node2D"]
 z_index = -1
 script = ExtResource( 1 )
@@ -147,13 +140,6 @@ cell_size = Vector2( 128, 128 )
 cell_quadrant_size = 32
 format = 1
 tile_data = PoolIntArray( 262143, 0, 0 )
-
-[node name="Path" type="Path2D" parent="."]
-position = Vector2( 1474, -121 )
-z_index = 3
-curve = SubResource( 1 )
-script = ExtResource( 3 )
-EnemyFollow = ExtResource( 2 )
 
 [node name="Towers" type="Node2D" parent="."]
 z_index = 3
