@@ -1,13 +1,13 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://scenes/enemies/Enemy.gd" type="Script" id=1]
 [ext_resource path="res://enemies/Orc-front.png" type="Texture" id=2]
+[ext_resource path="res://assets/ui/health-bar.png" type="Texture" id=3]
 
 [sub_resource type="CircleShape2D" id=1]
 radius = 33.0606
 
 [node name="Enemy" type="PathFollow2D"]
-modulate = Color( 1, 0.317647, 0.317647, 1 )
 loop = false
 script = ExtResource( 1 )
 attack_damage = 40
@@ -20,7 +20,18 @@ shape = SubResource( 1 )
 
 [node name="SpriteNode" type="Node2D" parent="."]
 
+[node name="HealthBar" type="TextureProgress" parent="SpriteNode"]
+margin_left = -49.0
+margin_top = -48.0
+margin_right = 351.0
+margin_bottom = -8.0
+rect_scale = Vector2( 0.25, 0.5 )
+value = 100.0
+texture_progress = ExtResource( 3 )
+tint_progress = Color( 0, 1, 0.227451, 1 )
+
 [node name="Sprite" type="Sprite" parent="SpriteNode"]
+modulate = Color( 1, 0.247059, 0.247059, 1 )
 texture = ExtResource( 2 )
 
 [connection signal="area_entered" from="EnemyArea" to="." method="_on_Enemy_area_entered"]

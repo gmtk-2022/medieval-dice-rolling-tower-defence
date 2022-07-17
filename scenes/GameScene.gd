@@ -20,7 +20,7 @@ var build_tile
 var build_location
 var build_type
 
-var current_wave = 0
+var current_wave = 2
 var enemies_in_wave = 0
 
 var base_health = 100
@@ -100,7 +100,7 @@ func spawn_enemies(wave_data):
 	var ind = 1
 	for i in wave_data:
 		var new_enemy = null
-		if ind % 5 == 0:
+		if ind % 5 == 0:	# for now every 5th ememy is big
 			new_enemy = BigEnemy.instance()
 		else:
 			new_enemy = Enemy.instance()

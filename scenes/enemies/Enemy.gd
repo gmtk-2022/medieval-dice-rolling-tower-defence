@@ -9,6 +9,7 @@ var coin_value = 10
 
 export var speed = 300
 export var health = 1
+onready var start_health = health
 
 var town_position
 var map_node
@@ -38,6 +39,8 @@ func _on_Enemy_area_entered(area):
 	
 	if (area.is_in_group("arrow") || area.is_in_group("dwarf")):
 		health -= 1
+		if start_health > 1:
+			get_node("SpriteNode/HealthBar").value = (health*100)/start_health
 
 func _physics_process(delta):
 	if health <= 0:
