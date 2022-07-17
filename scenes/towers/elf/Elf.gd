@@ -4,29 +4,29 @@ extends Node2D
 signal fire(elf_position, target_position)
 
 
-var target
+var target_arr = []
 var can_fire = true
 
 
 func _physics_process(_delta):
-	if target != null:
-		look_at(target.global_position)
+	if target_arr.size() != 0:
+		look_at(target_arr[0].global_position)
 		if (can_fire):
 			fire()
 
 
 func _on_ScanArea_area_entered(area):
 	if area.is_in_group("enemy"):
-		target = area
+		target_arr.append(area)
 
 
 func _on_ScanArea_area_exited(area):
 	if area.is_in_group("enemy"):
-		target = null
+		target_arr.remove(target_arr.find(area))
 
 
 func fire():
-	emit_signal("fire", position, target.global_position)
+	emit_signal("fire", position, target_arr[0].global_position)
 	fire_cooldown()
 
 
