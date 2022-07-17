@@ -14,6 +14,10 @@ config/name="Medieval Dice Rolling Tower Defence"
 run/main_scene="res://SceneHandler.tscn"
 config/icon="res://enemies/icon.png"
 
+[autoload]
+
+Bank="*res://bank.gd"
+
 [display]
 
 window/size/width=1920

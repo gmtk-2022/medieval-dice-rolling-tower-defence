@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=2]
+[gd_scene load_steps=20 format=2]
 
 [ext_resource path="res://scenes/maps/Map1.tscn" type="PackedScene" id=1]
 [ext_resource path="res://assets/towers/Elf-Front-1.png.png" type="Texture" id=2]
@@ -12,8 +12,20 @@
 [ext_resource path="res://assets/ui/health-bar.png" type="Texture" id=10]
 [ext_resource path="res://assets/environment/medievalStructure_19.png" type="Texture" id=11]
 [ext_resource path="res://scenes/Spinner.tscn" type="PackedScene" id=12]
+[ext_resource path="res://scenes/Money.gd" type="Script" id=13]
+[ext_resource path="res://scenes/Shop.gd" type="Script" id=14]
 
 [sub_resource type="DynamicFontData" id=1]
+font_path = "res://assets/fonts/kenvector_future_thin.ttf"
+
+[sub_resource type="DynamicFont" id=4]
+size = 30
+outline_size = 1
+outline_color = Color( 0, 0, 0, 0.356863 )
+use_filter = true
+font_data = SubResource( 1 )
+
+[sub_resource type="DynamicFontData" id=5]
 font_path = "res://assets/fonts/kenvector_future_thin.ttf"
 
 [sub_resource type="DynamicFont" id=2]
@@ -21,14 +33,14 @@ size = 50
 outline_size = 1
 outline_color = Color( 0, 0, 0, 0.356863 )
 use_filter = true
-font_data = SubResource( 1 )
+font_data = SubResource( 5 )
 
 [sub_resource type="DynamicFont" id=3]
 size = 36
 outline_size = 1
 outline_color = Color( 0, 0, 0, 0.356863 )
 use_filter = true
-font_data = SubResource( 1 )
+font_data = SubResource( 5 )
 
 [node name="GameScene" type="Node2D"]
 script = ExtResource( 5 )
@@ -51,43 +63,76 @@ mouse_filter = 2
 
 [node name="Shop" type="VBoxContainer" parent="UI/HUD"]
 anchor_left = 1.0
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 1.0
-anchor_bottom = 1.0
-margin_left = -100.0
-margin_top = -400.0
+anchor_bottom = 0.5
+margin_left = -180.0
+margin_top = -200.0
+margin_bottom = 200.0
 rect_min_size = Vector2( 100, 400 )
+script = ExtResource( 14 )
 
 [node name="Elf" type="TextureButton" parent="UI/HUD/Shop" groups=["build_buttons"]]
-margin_left = 10.0
-margin_right = 90.0
+margin_right = 180.0
 margin_bottom = 80.0
-rect_min_size = Vector2( 80, 80 )
+rect_min_size = Vector2( 180, 80 )
 size_flags_horizontal = 4
 texture_normal = ExtResource( 3 )
 expand = true
 
-[node name="Icon" type="TextureRect" parent="UI/HUD/Shop/Elf"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/HUD/Shop/Elf"]
 anchor_right = 1.0
 anchor_bottom = 1.0
+rect_min_size = Vector2( 160, 0 )
+
+[node name="Icon" type="TextureRect" parent="UI/HUD/Shop/Elf/HBoxContainer"]
+margin_right = 100.0
+margin_bottom = 80.0
+rect_min_size = Vector2( 100, 0 )
 texture = ExtResource( 2 )
 expand = true
 
+[node name="Label" type="Label" parent="UI/HUD/Shop/Elf/HBoxContainer"]
+margin_left = 104.0
+margin_right = 170.0
+margin_bottom = 80.0
+size_flags_horizontal = 2
+size_flags_vertical = 3
+custom_fonts/font = SubResource( 4 )
+text = "$70"
+align = 1
+valign = 1
+
 [node name="Dwarf" type="TextureButton" parent="UI/HUD/Shop" groups=["build_buttons"]]
-margin_left = 10.0
 margin_top = 84.0
-margin_right = 90.0
+margin_right = 180.0
 margin_bottom = 164.0
-rect_min_size = Vector2( 80, 80 )
+rect_min_size = Vector2( 180, 80 )
 size_flags_horizontal = 4
 texture_normal = ExtResource( 3 )
 expand = true
 
-[node name="Icon" type="TextureRect" parent="UI/HUD/Shop/Dwarf"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/HUD/Shop/Dwarf"]
 anchor_right = 1.0
 anchor_bottom = 1.0
+
+[node name="Icon" type="TextureRect" parent="UI/HUD/Shop/Dwarf/HBoxContainer"]
+margin_right = 90.0
+margin_bottom = 80.0
+rect_min_size = Vector2( 90, 0 )
 texture = ExtResource( 4 )
 expand = true
+
+[node name="Label" type="Label" parent="UI/HUD/Shop/Dwarf/HBoxContainer"]
+margin_left = 94.0
+margin_right = 180.0
+margin_bottom = 80.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_fonts/font = SubResource( 4 )
+text = "$60"
+align = 1
+valign = 1
 
 [node name="InfoBar" type="ColorRect" parent="UI/HUD"]
 self_modulate = Color( 0, 0, 0, 0.470588 )
@@ -116,6 +161,7 @@ custom_fonts/font = SubResource( 3 )
 text = "100"
 align = 2
 valign = 1
+script = ExtResource( 13 )
 
 [node name="HealthIcon" type="TextureRect" parent="UI/HUD/InfoBar/H"]
 margin_left = 1392.0

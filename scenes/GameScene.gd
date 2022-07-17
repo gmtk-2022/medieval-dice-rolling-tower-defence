@@ -121,9 +121,9 @@ func update_tower_preview():
 	build_location = tile_position + map_node.get_node("Ground").cell_size/2
 	
 	if map_node.get_node("TowerExclusion").get_cellv(current_tile) == -1:
-		build_valid = build_type != "Dwarf"
+		build_valid = build_type != "Dwarf" && Bank.can_buy(build_type)
 	else:
-		build_valid = build_type == "Dwarf"
+		build_valid = build_type == "Dwarf" && Bank.can_buy(build_type)
 	
 	if(build_valid):
 		$UI.update_tower_preview(build_location, "ad54ff3c")
@@ -142,15 +142,19 @@ func verify_and_build():
 	if build_valid:
 		var new_tower
 		if build_type == "Elf":
+			
 			new_tower = Elf.instance()
 			new_tower.connect("fire", map_node, "_on_Elf_fire")
 			new_tower.get_node("ScanArea").set_visible(false)
+			Bank.coins -= Bank.elf_cost
 			map_node.get_node("TowerExclusion").set_cellv(build_tile, 12) # Tile 12 is platform
 		elif build_type == "Dwarf":
 			new_tower = Dwarf.instance()
+			Bank.coins -= Bank.dwarf_cost
 			new_tower.get_node("Area2D").set_monitoring(true)
 			new_tower.get_node("Area2D").set_monitorable(true)
-			
+		
+		
 		
 		new_tower.position = build_location
 		map_node.get_node("Towers").add_child(new_tower, true)

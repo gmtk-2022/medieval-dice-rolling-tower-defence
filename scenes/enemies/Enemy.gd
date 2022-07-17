@@ -6,6 +6,7 @@ signal damage_town(damage)
 
 var run_speed = 100
 var attack_damage = 20
+var coin_value = 10
 
 export var speed = 300
 
@@ -31,9 +32,11 @@ func _ready():
 
 func _on_Enemy_area_entered(area):
 	if (area.is_in_group('arrow')):
+		Bank.coins += coin_value
 		area.queue_free()
 		queue_free()
 	if(area.is_in_group("dwarf")):
+		Bank.coins += coin_value
 		queue_free()
 
 func _physics_process(delta):
