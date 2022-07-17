@@ -3,13 +3,20 @@ extends Node2D
 
 export var directions = []
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready():
-	pass # Replace with function body.
+	randomize()
+
 
 func spin():
-	self.rotation_degrees = directions[randi() % directions.size()]
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta):
-#	pass
+	$Tween.interpolate_property(
+		self,
+		"rotation_degrees",
+		rotation_degrees,
+		directions[randi() % directions.size()],
+		2.5,
+		Tween.TRANS_ELASTIC,
+		Tween.EASE_IN
+	)
+	
+	$Tween.start()
