@@ -12,6 +12,7 @@ config_version=4
 
 config/name="Medieval Dice Rolling Tower Defence"
 run/main_scene="res://SceneHandler.tscn"
+config/icon="res://enemies/icon.png"
 
 [autoload]
 

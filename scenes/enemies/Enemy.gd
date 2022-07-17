@@ -29,6 +29,7 @@ func _ready():
 	path = map_node.get_node("TowerExclusion").getAStarPath(position, town_position)
 	pathCur = 0
 	look_at(path[pathCur])
+	get_node("SpriteNode").rotation_degrees = -self.rotation_degrees
 
 
 func _on_Enemy_area_entered(area):
@@ -49,6 +50,7 @@ func _physics_process(delta):
 	if position.distance_to(path[pathCur]) < 10:
 		pathCur+=1
 		look_at(path[pathCur])
+		get_node("SpriteNode").rotation_degrees = -self.rotation_degrees
 	
 	if map_node.get_node("Towns").get_cellv(current_tile) != -1:
 		emit_signal("damage_town", attack_damage)
