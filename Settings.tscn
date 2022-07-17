@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://fonts/kfn_56_1.tres" type="DynamicFont" id=1]
 [ext_resource path="res://assets/ui/buttons/yellow_button03.png" type="Texture" id=2]
@@ -6,6 +6,49 @@
 [ext_resource path="res://assets/ui/buttons/yellow_button05.png" type="Texture" id=4]
 [ext_resource path="res://assets/ui/icons/musicOn.png" type="Texture" id=5]
 [ext_resource path="res://BackgroundVolumeSlider.gd" type="Script" id=6]
+[ext_resource path="res://assets/towers/Dwarf-Front.png" type="Texture" id=7]
+
+[sub_resource type="DynamicFontData" id=1]
+font_path = "res://assets/fonts/kenvector_future_thin.ttf"
+
+[sub_resource type="DynamicFont" id=2]
+size = 88
+outline_size = 1
+outline_color = Color( 0, 0, 0, 0.356863 )
+use_filter = true
+font_data = SubResource( 1 )
+
+[sub_resource type="Animation" id=3]
+resource_name = "DwarfBounce"
+length = 2.0
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Dwarf:rect_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.5, 1, 1.5, 2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, 492 ), Vector2( 0, 400 ), Vector2( 0, 492 ), Vector2( 0, 600 ), Vector2( 0, 492 ) ]
+}
+
+[sub_resource type="Animation" id=4]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Dwarf:rect_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 492 ) ]
+}
 
 [node name="Settings" type="Control"]
 anchor_right = 1.0
@@ -25,38 +68,73 @@ custom_constants/margin_top = 50
 custom_constants/margin_left = 50
 custom_constants/margin_bottom = 50
 
-[node name="VB" type="VBoxContainer" parent="M"]
-margin_left = 1270.0
+[node name="H" type="HBoxContainer" parent="M"]
+margin_left = 50.0
 margin_top = 50.0
 margin_right = 1870.0
 margin_bottom = 1030.0
+
+[node name="V" type="VBoxContainer" parent="M/H"]
+margin_right = 908.0
+margin_bottom = 980.0
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="M/H/V"]
+margin_top = 194.0
+margin_right = 908.0
+margin_bottom = 293.0
+size_flags_horizontal = 3
+size_flags_vertical = 6
+custom_fonts/font = SubResource( 2 )
+text = "orc onslaught"
+align = 1
+valign = 1
+uppercase = true
+
+[node name="Dwarf" type="TextureRect" parent="M/H/V"]
+margin_top = 492.0
+margin_right = 908.0
+margin_bottom = 980.0
+size_flags_vertical = 3
+texture = ExtResource( 7 )
+expand = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="M/H/V"]
+autoplay = "DwarfBounce"
+anims/DwarfBounce = SubResource( 3 )
+anims/RESET = SubResource( 4 )
+
+[node name="VB" type="VBoxContainer" parent="M/H"]
+margin_left = 1220.0
+margin_right = 1820.0
+margin_bottom = 980.0
 rect_min_size = Vector2( 500, 0 )
-size_flags_horizontal = 8
+size_flags_horizontal = 10
 custom_constants/separation = 128
 alignment = 1
 
-[node name="Volume" type="VBoxContainer" parent="M/VB"]
+[node name="Volume" type="VBoxContainer" parent="M/H/VB"]
 margin_top = 235.0
 margin_right = 600.0
 margin_bottom = 541.0
 
-[node name="BackgroundMusicLabel" type="Label" parent="M/VB/Volume"]
+[node name="BackgroundMusicLabel" type="Label" parent="M/H/VB/Volume"]
 margin_right = 600.0
 margin_bottom = 63.0
 custom_fonts/font = ExtResource( 1 )
 text = "Background Music"
 
-[node name="BackgroundVolumeSlider" type="HBoxContainer" parent="M/VB/Volume"]
+[node name="BackgroundVolumeSlider" type="HBoxContainer" parent="M/H/VB/Volume"]
 margin_top = 67.0
 margin_right = 600.0
 margin_bottom = 117.0
 
-[node name="Icon" type="TextureRect" parent="M/VB/Volume/BackgroundVolumeSlider"]
+[node name="Icon" type="TextureRect" parent="M/H/VB/Volume/BackgroundVolumeSlider"]
 margin_right = 50.0
 margin_bottom = 50.0
 texture = ExtResource( 5 )
 
-[node name="Slider" type="HSlider" parent="M/VB/Volume/BackgroundVolumeSlider"]
+[node name="Slider" type="HSlider" parent="M/H/VB/Volume/BackgroundVolumeSlider"]
 margin_left = 54.0
 margin_right = 600.0
 margin_bottom = 50.0
@@ -66,30 +144,30 @@ max_value = 1.0
 step = 0.1
 script = ExtResource( 6 )
 
-[node name="Control" type="Control" parent="M/VB/Volume"]
+[node name="Control" type="Control" parent="M/H/VB/Volume"]
 margin_top = 121.0
 margin_right = 600.0
 margin_bottom = 185.0
 rect_min_size = Vector2( 0, 64 )
 
-[node name="UIVolumeLabel" type="Label" parent="M/VB/Volume"]
+[node name="UIVolumeLabel" type="Label" parent="M/H/VB/Volume"]
 margin_top = 189.0
 margin_right = 600.0
 margin_bottom = 252.0
 custom_fonts/font = ExtResource( 1 )
 text = "UI Volume"
 
-[node name="UIVolumeSlider" type="HBoxContainer" parent="M/VB/Volume"]
+[node name="UIVolumeSlider" type="HBoxContainer" parent="M/H/VB/Volume"]
 margin_top = 256.0
 margin_right = 600.0
 margin_bottom = 306.0
 
-[node name="Icon" type="TextureRect" parent="M/VB/Volume/UIVolumeSlider"]
+[node name="Icon" type="TextureRect" parent="M/H/VB/Volume/UIVolumeSlider"]
 margin_right = 50.0
 margin_bottom = 50.0
 texture = ExtResource( 5 )
 
-[node name="Slider" type="HSlider" parent="M/VB/Volume/UIVolumeSlider"]
+[node name="Slider" type="HSlider" parent="M/H/VB/Volume/UIVolumeSlider"]
 margin_left = 54.0
 margin_right = 600.0
 margin_bottom = 50.0
@@ -100,7 +178,7 @@ step = 0.1
 script = ExtResource( 6 )
 audio_bus_name = "UI"
 
-[node name="Back" type="TextureButton" parent="M/VB"]
+[node name="Back" type="TextureButton" parent="M/H/VB"]
 margin_left = 125.0
 margin_top = 669.0
 margin_right = 475.0
@@ -112,7 +190,7 @@ texture_normal = ExtResource( 2 )
 texture_pressed = ExtResource( 4 )
 expand = true
 
-[node name="Label" type="Label" parent="M/VB/Back"]
+[node name="Label" type="Label" parent="M/H/VB/Back"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 custom_fonts/font = ExtResource( 1 )
@@ -120,5 +198,5 @@ text = "Back"
 align = 1
 valign = 1
 
-[connection signal="value_changed" from="M/VB/Volume/BackgroundVolumeSlider/Slider" to="M/VB/Volume/BackgroundVolumeSlider/Slider" method="_on_value_changed"]
-[connection signal="value_changed" from="M/VB/Volume/UIVolumeSlider/Slider" to="M/VB/Volume/UIVolumeSlider/Slider" method="_on_value_changed"]
+[connection signal="value_changed" from="M/H/VB/Volume/BackgroundVolumeSlider/Slider" to="M/H/VB/Volume/BackgroundVolumeSlider/Slider" method="_on_value_changed"]
+[connection signal="value_changed" from="M/H/VB/Volume/UIVolumeSlider/Slider" to="M/H/VB/Volume/UIVolumeSlider/Slider" method="_on_value_changed"]

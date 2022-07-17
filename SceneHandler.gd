@@ -10,10 +10,10 @@ func _ready():
 
 
 func load_main_menu():
-	$MainMenu/M/VB/NewGame.connect("pressed", self, "on_new_game_pressed")
-	$MainMenu/M/VB/Settings.connect("pressed", self, "on_settings_pressed")
-	$MainMenu/M/VB/Quit.connect("pressed", self, "on_quit_pressed")
-	$Settings/M/VB/Back.connect("pressed", self, "on_settings_back_pressed")
+	$MainMenu/M/H/VB/NewGame.connect("pressed", self, "on_new_game_pressed")
+	$MainMenu/M/H/VB/Settings.connect("pressed", self, "on_settings_pressed")
+	$MainMenu/M/H/VB/Quit.connect("pressed", self, "on_quit_pressed")
+	$Settings/M/H/VB/Back.connect("pressed", self, "on_settings_back_pressed")
 
 
 func on_new_game_pressed():
