@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/icon.png-eda7452b7a5ee18ae53c95975f50562f.stex"
+path="res://.import/Orc-front.png-8bcf6245c2a456214fb62dae009cfcae.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://enemies/icon.png"
-dest_files=[ "res://.import/icon.png-eda7452b7a5ee18ae53c95975f50562f.stex" ]
+source_file="res://enemies/Orc-front.png"
+dest_files=[ "res://.import/Orc-front.png-8bcf6245c2a456214fb62dae009cfcae.stex" ]
 
 [params]
 
