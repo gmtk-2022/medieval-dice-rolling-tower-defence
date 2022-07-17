@@ -144,6 +144,7 @@ func verify_and_build():
 		if build_type == "Elf":
 			new_tower = Elf.instance()
 			new_tower.connect("fire", map_node, "_on_Elf_fire")
+			new_tower.get_node("ScanArea").set_visible(false)
 			map_node.get_node("TowerExclusion").set_cellv(build_tile, 12) # Tile 12 is platform
 		elif build_type == "Dwarf":
 			new_tower = Dwarf.instance()
