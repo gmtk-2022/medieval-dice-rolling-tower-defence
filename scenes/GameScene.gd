@@ -159,6 +159,8 @@ func update_tower_preview():
 	
 	if map_node.get_node("TowerExclusion").get_cellv(current_tile) == -1:
 		build_valid = build_type != "Dwarf" && Bank.can_buy(build_type)
+	elif map_node.get_node("TowerExclusion").get_cellv(current_tile) == 0:
+		build_valid = false
 	else:
 		build_valid = build_type == "Dwarf" && Bank.can_buy(build_type)
 	

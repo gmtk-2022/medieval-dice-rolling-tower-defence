@@ -52,6 +52,8 @@ func getNeighbours(i:int, j:int, cell:int):
 			return [north, west, south]
 		11:
 			return [north, east, south]
+		_:
+			return []
 
 
 func getAStarPath(vStartPosition:Vector2, vTargetPosition:Vector2):
