@@ -44,7 +44,7 @@ func _on_Enemy_area_entered(area):
 
 func _physics_process(delta):
 	if health <= 0:
-		Bank.coins += coin_value
+		Bank.coins += int(float(coin_value) * (1.0+(float(start_health)-1.0)/2.0))
 		die()
 	position += transform.x * speed * delta
 	# Town collision

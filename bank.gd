@@ -1,6 +1,8 @@
 extends Node
 
-var coins = 100
+var START_COINS = 100
+
+var coins = START_COINS
 var elf_cost = 70
 var dwarf_cost = 60
 	

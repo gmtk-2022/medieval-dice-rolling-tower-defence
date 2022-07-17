@@ -17,6 +17,7 @@ func load_main_menu():
 
 
 func on_new_game_pressed():
+	Bank.coins = Bank.START_COINS
 	$ButtonClickSound.play()
 	$MainMenu.queue_free()
 	var game_scene = GameScene.instance()
