@@ -70,7 +70,21 @@ func spin_spinners():
 
 func block_spinner_paths():
 	for i in map_node.get_node("Spinners").get_children():
+		print("Blocking paths for spinner")
 		print(i.rotation_degrees)
+		print(i.position)
+		for dir in i.directions:
+			if i.rotation_degrees != dir:
+				match dir:
+					0:
+						map_node.get_node("TowerExclusion").occupyAStarCell(i.position+Vector2(0,-128))
+					90:
+						map_node.get_node("TowerExclusion").occupyAStarCell(i.position+Vector2(128,0))
+					180:
+						map_node.get_node("TowerExclusion").occupyAStarCell(i.position+Vector2(0,128))
+					270:
+						map_node.get_node("TowerExclusion").occupyAStarCell(i.position+Vector2(-128,0))
+				
 
 func spawn_enemies(wave_data):
 	for i in wave_data:
@@ -78,13 +92,6 @@ func spawn_enemies(wave_data):
 		new_enemy.connect("damage_town", self, "on_damage_town")
 		map_node.get_node("Enemies").add_child(new_enemy, true)
 		yield(get_tree().create_timer(0.7), "timeout")
-
-func spawn_spinners():
-	for cell in map_node.get_node("TowerExclusion").get_used_cells():
-		if map_node.get_node("TowerExclusion").get_cellv(cell) in [2,3,5,10,11]:
-			var new_spinner = Spinner.instance()
-			new_spinner.position = map_node.get_node("Ground").map_to_world(cell) + map_node.get_node("Ground").cell_size/2
-			map_node.get_node("Spinners").add_child(new_spinner, true)
 
 
 func on_damage_town(damage):
@@ -137,7 +144,7 @@ func verify_and_build():
 		if build_type == "Elf":
 			new_tower = Elf.instance()
 			new_tower.connect("fire", map_node, "_on_Elf_fire")
-			map_node.get_node("TowerExclusion").set_cellv(build_tile, 2) # Tile 2 is sand
+			map_node.get_node("TowerExclusion").set_cellv(build_tile, 12) # Tile 12 is platform
 		elif build_type == "Dwarf":
 			new_tower = Dwarf.instance()
 			new_tower.get_node("Area2D").set_monitoring(true)
