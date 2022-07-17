@@ -107,15 +107,18 @@ func spawn_enemies(wave_data):
 	var ind = 1
 	for i in wave_data:
 		var new_enemy = null
-		if ind % 5 == 0:	# for now every 5th ememy is big
+		
+		if i.scene == map_node.BIG_ENEMY_TYPE: 	# for now every 5th ememy is big
 			new_enemy = BigEnemy.instance()
 		else:
 			new_enemy = Enemy.instance()
+		
+		new_enemy.health = i.health
 		new_enemy.connect("damage_town", self, "on_damage_town")
 		new_enemy.connect("died", self, "on_enemy_died")
 		map_node.get_node("Enemies").add_child(new_enemy, true)
 		ind += 1
-		yield(get_tree().create_timer(i), "timeout")
+		yield(get_tree().create_timer(i.offset), "timeout")
 
 
 func on_enemy_died():
