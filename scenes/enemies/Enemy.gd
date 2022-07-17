@@ -14,9 +14,11 @@ func _ready():
 	town_position = (map_node.get_node("Ground").map_to_world(map_node.get_node("Towns").get_used_cells()[0]))
 	
 	# spawn at starting location
-	var starting_tile = (map_node.get_node("TowerExclusion").get_used_cells()[0])
+	var starting_tile = (map_node.get_node("StartingTile").get_used_cells()[0])
+	print(starting_tile)
 	position = map_node.get_node("Ground").map_to_world(starting_tile) #+ map_node.get_node("Ground").cell_size/2
 	
+	print(position)
 	# go to town TODO pathfinding?
 	path = map_node.get_node("TowerExclusion").getAStarPath(position, town_position)
 	pathCur = 0

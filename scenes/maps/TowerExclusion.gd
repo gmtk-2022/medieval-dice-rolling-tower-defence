@@ -13,13 +13,13 @@ func _ready():
 	aStar = AStar2D.new()
 	aStar.reserve_space(size.x * size.y)
 	
-	for i in size.x:
-		for j in size.y:
+	for i in range(-1, size.x):
+		for j in range(-1, size.y):
 			var idx = getAStarCellId(Vector2(i,j))
 			aStar.add_point(idx, map_to_world(Vector2(i,j)) + cell_size/2)
 	
-	for i in size.x:
-		for j in size.y:
+	for i in range(-1, size.x):
+		for j in range(-1, size.y):
 			if get_cellv(Vector2(i,j))!=-1:
 				var idx=getAStarCellId(Vector2(i,j))
 				for vNeighborCell in [Vector2(i,j-1),Vector2(i,j+1),Vector2(i-1,j),Vector2(i+1,j)]:
@@ -32,6 +32,7 @@ func getAStarPath(vStartPosition:Vector2,vTargetPosition:Vector2):
 	var idxStart=getAStarCellId(vCellStart)
 	var vCellTarget = world_to_map(vTargetPosition)
 	var idxTarget=getAStarCellId(vCellTarget)
+
 	 # Just a small check to see if both points are in the grid
 	if aStar.has_point(idxStart) and aStar.has_point(idxTarget):
 		return Array(aStar.get_point_path(idxStart, idxTarget))
@@ -50,7 +51,7 @@ func freeAStarCell(vGlobalPosition:Vector2):
 		aStar.set_point_disabled(idx, false)
 
 func getAStarCellId(vCell:Vector2)->int:
-	return int(vCell.y+vCell.x*self.get_used_rect().size.y)
+	return int((vCell.y+1)+(vCell.x+1)*self.get_used_rect().size.y)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #func _process(delta):
