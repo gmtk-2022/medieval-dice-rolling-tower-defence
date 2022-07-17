@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=2]
+[gd_scene load_steps=25 format=2]
 
 [ext_resource path="res://scenes/maps/Map1.tscn" type="PackedScene" id=1]
 [ext_resource path="res://assets/towers/Elf-Front-1.png.png" type="Texture" id=2]
@@ -16,6 +16,7 @@
 [ext_resource path="res://scenes/Shop.gd" type="Script" id=14]
 [ext_resource path="res://scenes/enemies/BigEnemy.tscn" type="PackedScene" id=15]
 [ext_resource path="res://assets/audio/effects/handleCoins.ogg" type="AudioStream" id=16]
+[ext_resource path="res://assets/audio/effects/growl.wav" type="AudioStream" id=17]
 
 [sub_resource type="DynamicFontData" id=1]
 font_path = "res://assets/fonts/kenvector_future_thin.ttf"
@@ -218,6 +219,10 @@ rect_min_size = Vector2( 60, 0 )
 
 [node name="CoinSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 16 )
+bus = "UI"
+
+[node name="DamageTownSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 17 )
 bus = "UI"
 
 [connection signal="pressed" from="UI/HUD/InfoBar/H/NextWaveButton" to="." method="start_next_wave"]

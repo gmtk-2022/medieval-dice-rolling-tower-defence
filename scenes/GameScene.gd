@@ -123,6 +123,7 @@ func on_enemy_died():
 
 
 func on_damage_town(damage):
+	$DamageTownSound.play()
 	base_health -= damage
 	if base_health <= 0:
 		emit_signal("game_finished", false)
