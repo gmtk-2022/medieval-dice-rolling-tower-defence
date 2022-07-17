@@ -4,6 +4,8 @@ extends Node2D
 export (PackedScene) var Elf
 export (PackedScene) var Dwarf
 
+export (PackedScene) var Spinner
+
 export (PackedScene) var Enemy
 
 
@@ -28,6 +30,7 @@ func _ready():
 	map_node = $Map1
 	for i in get_tree().get_nodes_in_group("build_buttons"):
 		i.connect("pressed", self, "initiate_build_mode", [i.get_name()])
+	spawn_spinners()
 	start_next_wave()
 
 
@@ -48,8 +51,10 @@ func _unhandled_input(event):
 ## Wave Functions
 ##
 func start_next_wave():
+	spin_spinners()
+	yield(get_tree().create_timer(3), "timeout")
+	block_spinner_paths()
 	var wave_data = get_wave_data()
-	yield(get_tree().create_timer(0.2), "timeout") # padding between waves
 	spawn_enemies(wave_data)
 
 
@@ -59,6 +64,13 @@ func get_wave_data():
 	enemies_in_wave = wave_data.size()
 	return wave_data
 
+func spin_spinners():
+	for i in map_node.get_node("Spinners").get_children():
+		i.spin()
+
+func block_spinner_paths():
+	for i in map_node.get_node("Spinners").get_children():
+		print(i.rotation_degrees)
 
 func spawn_enemies(wave_data):
 	for i in wave_data:
@@ -66,6 +78,13 @@ func spawn_enemies(wave_data):
 		new_enemy.connect("damage_town", self, "on_damage_town")
 		map_node.get_node("Enemies").add_child(new_enemy, true)
 		yield(get_tree().create_timer(0.7), "timeout")
+
+func spawn_spinners():
+	for cell in map_node.get_node("TowerExclusion").get_used_cells():
+		if map_node.get_node("TowerExclusion").get_cellv(cell) in [2,3,5,10,11]:
+			var new_spinner = Spinner.instance()
+			new_spinner.position = map_node.get_node("Ground").map_to_world(cell) + map_node.get_node("Ground").cell_size/2
+			map_node.get_node("Spinners").add_child(new_spinner, true)
 
 
 func on_damage_town(damage):
