@@ -63,3 +63,8 @@ func _physics_process(delta):
 func die():
 	queue_free()
 	emit_signal("died")
+
+
+func _on_WalkingSound_finished():
+	yield(get_tree().create_timer(0.3), "timeout")
+	$WalkingSound.play()
