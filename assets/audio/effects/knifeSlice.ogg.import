@@ -11,5 +11,5 @@ dest_files=[ "res://.import/knifeSlice.ogg-811970be66cea2b39d0903da7ddbb894.oggs
 
 [params]
 
-loop=true
+loop=false
 loop_offset=0

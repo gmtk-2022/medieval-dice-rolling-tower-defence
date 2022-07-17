@@ -126,6 +126,7 @@ func on_enemy_died():
 
 
 func on_damage_town(damage):
+	$DamageTownSound.play()
 	base_health -= damage
 	if base_health <= 0:
 		emit_signal("game_finished", false)
@@ -185,7 +186,7 @@ func verify_and_build():
 			new_tower.get_node("Area2D").set_monitoring(true)
 			new_tower.get_node("Area2D").set_monitorable(true)
 		
-		
+		$CoinSound.play()
 		
 		new_tower.position = build_location
 		map_node.get_node("Towers").add_child(new_tower, true)

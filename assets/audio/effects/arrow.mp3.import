@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/arrow.mp3-dc0523f8d28715b3c00188f34c34063a.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/effects/arrow.mp3"
+dest_files=[ "res://.import/arrow.mp3-dc0523f8d28715b3c00188f34c34063a.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

@@ -13,11 +13,11 @@ func load_main_menu():
 	$MainMenu/M/VB/NewGame.connect("pressed", self, "on_new_game_pressed")
 	$MainMenu/M/VB/Settings.connect("pressed", self, "on_settings_pressed")
 	$MainMenu/M/VB/Quit.connect("pressed", self, "on_quit_pressed")
-	
 	$Settings/M/VB/Back.connect("pressed", self, "on_settings_back_pressed")
 
 
 func on_new_game_pressed():
+	$ButtonClickSound.play()
 	$MainMenu.queue_free()
 	var game_scene = GameScene.instance()
 	game_scene.connect("game_finished", self, "on_game_finished")
@@ -25,16 +25,19 @@ func on_new_game_pressed():
 
 
 func on_settings_pressed():
+	$ButtonClickSound.play()
 	$MainMenu.visible = false
 	$Settings.visible = true
 
 
 func on_settings_back_pressed():
+	$ButtonClickSound.play()
 	$MainMenu.visible = true
 	$Settings.visible = false
 
 
 func on_quit_pressed():
+	$ButtonClickSound.play()
 	get_tree().quit()
 
 

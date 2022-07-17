@@ -1,13 +1,14 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://scenes/enemies/Enemy.gd" type="Script" id=1]
 [ext_resource path="res://enemies/Orc-front.png" type="Texture" id=2]
 [ext_resource path="res://assets/ui/health-bar.png" type="Texture" id=3]
+[ext_resource path="res://assets/audio/effects/footstep.ogg" type="AudioStream" id=4]
 
 [sub_resource type="CircleShape2D" id=1]
 radius = 33.0606
 
-[node name="Enemy" type="PathFollow2D"]
+[node name="BigEnemy" type="PathFollow2D"]
 loop = false
 script = ExtResource( 1 )
 attack_damage = 40
@@ -34,4 +35,9 @@ tint_progress = Color( 0, 1, 0.227451, 1 )
 modulate = Color( 1, 0.247059, 0.247059, 1 )
 texture = ExtResource( 2 )
 
+[node name="WalkingSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 4 )
+autoplay = true
+
 [connection signal="area_entered" from="EnemyArea" to="." method="_on_Enemy_area_entered"]
+[connection signal="finished" from="WalkingSound" to="." method="_on_WalkingSound_finished"]
