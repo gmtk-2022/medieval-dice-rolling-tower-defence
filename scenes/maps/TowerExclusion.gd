@@ -16,6 +16,7 @@ func _ready():
 	for i in range(-1, size.x):
 		for j in range(-1, size.y):
 			var idx = getAStarCellId(Vector2(i,j))
+			print(idx)
 			aStar.add_point(idx, map_to_world(Vector2(i,j)) + cell_size/2)
 	
 	for i in range(-1, size.x):
@@ -27,7 +28,7 @@ func _ready():
 					var idxNeighbor=getAStarCellId(vNeighborCell)
 					if aStar.has_point(idxNeighbor):
 						aStar.connect_points(idx, idxNeighbor, false)
-
+	occupyAStarCell(Vector2(150,330))
 
 func getNeighbours(i:int, j:int, cell:int):
 	var north = Vector2(i,j-1)
@@ -83,8 +84,4 @@ func freeAStarCell(vGlobalPosition:Vector2):
 		aStar.set_point_disabled(idx, false)
 
 func getAStarCellId(vCell:Vector2)->int:
-	return int((vCell.y+1)+(vCell.x+1)*self.get_used_rect().size.y)
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta):
-#	pass
+	return int((vCell.y+1)+(vCell.x+1)*(self.get_used_rect().size.y+1))

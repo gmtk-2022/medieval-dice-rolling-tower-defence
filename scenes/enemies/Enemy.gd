@@ -22,7 +22,6 @@ func _ready():
 	
 	# spawn at starting location
 	var starting_tile = (map_node.get_node("StartingTile").get_used_cells()[0])
-	print(starting_tile)
 	position = map_node.get_node("Ground").map_to_world(starting_tile) #+ map_node.get_node("Ground").cell_size/2
 	
 	# go to town TODO pathfinding?
