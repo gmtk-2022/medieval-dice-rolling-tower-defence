@@ -7,6 +7,7 @@ export (PackedScene) var Dwarf
 export (PackedScene) var Spinner
 
 export (PackedScene) var Enemy
+export (PackedScene) var BigEnemy
 
 
 signal game_finished(result)
@@ -96,11 +97,17 @@ func set_spinner_paths():
 
 
 func spawn_enemies(wave_data):
+	var ind = 1
 	for i in wave_data:
-		var new_enemy = Enemy.instance()
+		var new_enemy = null
+		if ind % 5 == 0:
+			new_enemy = BigEnemy.instance()
+		else:
+			new_enemy = Enemy.instance()
 		new_enemy.connect("damage_town", self, "on_damage_town")
 		new_enemy.connect("died", self, "on_enemy_died")
 		map_node.get_node("Enemies").add_child(new_enemy, true)
+		ind += 1
 		yield(get_tree().create_timer(i), "timeout")
 
 
