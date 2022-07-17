@@ -26,6 +26,7 @@ func _on_ScanArea_area_exited(area):
 
 
 func fire():
+	$ArrowShot.play()
 	emit_signal("fire", position, target_arr[0].global_position)
 	fire_cooldown()
 
