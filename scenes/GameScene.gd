@@ -182,7 +182,7 @@ func verify_and_build():
 			new_tower.get_node("Area2D").set_monitoring(true)
 			new_tower.get_node("Area2D").set_monitorable(true)
 		
-		
+		$CoinSound.play()
 		
 		new_tower.position = build_location
 		map_node.get_node("Towers").add_child(new_tower, true)
