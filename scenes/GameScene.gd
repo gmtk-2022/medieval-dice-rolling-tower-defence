@@ -21,6 +21,7 @@ var current_wave = 0
 var enemies_in_wave = 0
 
 var base_health = 100
+var town_position
 
 
 func _ready():
@@ -63,7 +64,7 @@ func spawn_enemies(wave_data):
 	for i in wave_data:
 		var new_enemy = Enemy.instance()
 		new_enemy.connect("damage_town", self, "on_damage_town")
-		map_node.get_node("Path").add_child(new_enemy, true)
+		map_node.get_node("Enemies").add_child(new_enemy, true)
 		yield(get_tree().create_timer(0.7), "timeout")
 
 
