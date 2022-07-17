@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://scenes/maps/Map1.gd" type="Script" id=1]
+[ext_resource path="res://scenes/Spinner.tscn" type="PackedScene" id=2]
 [ext_resource path="res://scenes/towers/elf/Arrow.tscn" type="PackedScene" id=4]
 [ext_resource path="res://scenes/maps/TowerExclusion.gd" type="Script" id=5]
 [ext_resource path="res://assets/environment/medieval_tilesheet.png" type="Texture" id=7]
@@ -289,3 +290,15 @@ z_index = 3
 
 [node name="Spinners" type="Node2D" parent="."]
 z_index = 3
+
+[node name="Spinner1" parent="Spinners" instance=ExtResource( 2 )]
+position = Vector2( 192, 442 )
+directions = [ 0, 180 ]
+
+[node name="Spinner2" parent="Spinners" instance=ExtResource( 2 )]
+position = Vector2( 704, 946 )
+directions = [ 90, 0 ]
+
+[node name="Spinner3" parent="Spinners" instance=ExtResource( 2 )]
+position = Vector2( 960, 190 )
+directions = [ 90, 180 ]

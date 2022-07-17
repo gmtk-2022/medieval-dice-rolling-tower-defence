@@ -30,7 +30,7 @@ func _ready():
 	map_node = $Map1
 	for i in get_tree().get_nodes_in_group("build_buttons"):
 		i.connect("pressed", self, "initiate_build_mode", [i.get_name()])
-	spawn_spinners()
+	#spawn_spinners()
 	start_next_wave()
 
 
@@ -45,7 +45,6 @@ func _unhandled_input(event):
 	if event.is_action_released("ui_accept") and build_mode:
 		verify_and_build()
 		cancel_build_mode()
-
 
 ##
 ## Wave Functions
@@ -67,6 +66,7 @@ func get_wave_data():
 func spin_spinners():
 	for i in map_node.get_node("Spinners").get_children():
 		i.spin()
+		#Todo animation???
 
 func block_spinner_paths():
 	for i in map_node.get_node("Spinners").get_children():
