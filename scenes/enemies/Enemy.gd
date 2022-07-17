@@ -4,12 +4,11 @@ extends PathFollow2D
 signal damage_town(damage)
 signal died()
 
-
-var run_speed = 150
-var attack_damage = 20
+export var attack_damage = 20
 var coin_value = 10
 
 export var speed = 300
+export var health = 1
 
 var town_position
 var map_node
@@ -34,16 +33,15 @@ func _ready():
 
 func _on_Enemy_area_entered(area):
 	if (area.is_in_group('arrow')):
-		Bank.coins += coin_value
 		area.queue_free()
-	if(area.is_in_group("dwarf")):
-		Bank.coins += coin_value
 	
 	if (area.is_in_group("arrow") || area.is_in_group("dwarf")):
-		die()
-
+		health -= 1
 
 func _physics_process(delta):
+	if health <= 0:
+		Bank.coins += coin_value
+		die()
 	position += transform.x * speed * delta
 	# Town collision
 	var current_tile = map_node.get_node("Towns").world_to_map(position)

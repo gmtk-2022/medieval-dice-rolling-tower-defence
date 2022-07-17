@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://scenes/enemies/Enemy.gd" type="Script" id=1]
+[ext_resource path="res://enemies/icon.png" type="Texture" id=3]
+
+[sub_resource type="CircleShape2D" id=1]
+radius = 33.0606
+
+[node name="Enemy" type="PathFollow2D"]
+modulate = Color( 0.956863, 0.121569, 0.121569, 1 )
+loop = false
+script = ExtResource( 1 )
+attack_damage = 40
+health = 2
+
+[node name="EnemyArea" type="Area2D" parent="." groups=["enemy"]]
+
+[node name="Sprite" type="Sprite" parent="EnemyArea"]
+texture = ExtResource( 3 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyArea"]
+shape = SubResource( 1 )
+
+[connection signal="area_entered" from="EnemyArea" to="." method="_on_Enemy_area_entered"]
