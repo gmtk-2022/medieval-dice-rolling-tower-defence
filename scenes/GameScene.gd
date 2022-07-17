@@ -94,12 +94,15 @@ func update_tower_preview():
 	build_location = tile_position + map_node.get_node("Ground").cell_size/2
 	
 	if map_node.get_node("TowerExclusion").get_cellv(current_tile) == -1:
+		build_valid = build_type != "Dwarf"
+	else:
+		build_valid = build_type == "Dwarf"
+	
+	if(build_valid):
 		$UI.update_tower_preview(build_location, "ad54ff3c")
-		build_valid = true
 		build_tile = current_tile
 	else:
 		$UI.update_tower_preview(build_location, "adff4545")
-		build_valid = false
 
 
 func cancel_build_mode():
@@ -114,9 +117,13 @@ func verify_and_build():
 		if build_type == "Elf":
 			new_tower = Elf.instance()
 			new_tower.connect("fire", map_node, "_on_Elf_fire")
+			map_node.get_node("TowerExclusion").set_cellv(build_tile, 2) # Tile 2 is sand
 		elif build_type == "Dwarf":
 			new_tower = Dwarf.instance()
+			new_tower.get_node("Area2D").set_monitoring(true)
+			new_tower.get_node("Area2D").set_monitorable(true)
+			
 		
 		new_tower.position = build_location
 		map_node.get_node("Towers").add_child(new_tower, true)
-		map_node.get_node("TowerExclusion").set_cellv(build_tile, 2) # Tile 2 is sand
+
