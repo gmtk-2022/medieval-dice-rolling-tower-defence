@@ -30,13 +30,16 @@ func _ready():
 	map_node = $Map1
 	for i in get_tree().get_nodes_in_group("build_buttons"):
 		i.connect("pressed", self, "initiate_build_mode", [i.get_name()])
-	#spawn_spinners()
-	start_next_wave()
 
 
 func _process(delta):
 	if build_mode:
 		update_tower_preview()
+	
+	if enemies_in_wave == 0:
+		$UI/HUD/InfoBar/H/NextWaveButton.visible = true
+	else:
+		$UI/HUD/InfoBar/H/NextWaveButton.visible = false
 
 
 func _unhandled_input(event):
@@ -50,48 +53,59 @@ func _unhandled_input(event):
 ## Wave Functions
 ##
 func start_next_wave():
+	if len(map_node.waves) == current_wave:
+		emit_signal("game_finished", true)
 	spin_spinners()
 	yield(get_tree().create_timer(3), "timeout")
-	block_spinner_paths()
+	set_spinner_paths()
 	var wave_data = get_wave_data()
 	spawn_enemies(wave_data)
 
 
 func get_wave_data():
-	var wave_data = [0.8, 0.3, 0.8, 0.3, 0.8, 0.3, 0.8, 0.3, 0.8, 0.3] # two enemies, and their spawn delay
+	var wave_data = map_node.waves[current_wave]
 	current_wave += 1
 	enemies_in_wave = wave_data.size()
 	return wave_data
 
+
 func spin_spinners():
 	for i in map_node.get_node("Spinners").get_children():
 		i.spin()
-		#Todo animation???
 
-func block_spinner_paths():
+
+func get_position_from_rotation(dir, spinner_position):
+	match dir:
+		0:
+			return spinner_position + Vector2(0,-128)
+		90:
+			return spinner_position + Vector2(128,0)
+		180:
+			return spinner_position + Vector2(0,128)
+		270:
+			return spinner_position + Vector2(-128,0)
+
+
+func set_spinner_paths():
+	var path = map_node.get_node("TowerExclusion")
 	for i in map_node.get_node("Spinners").get_children():
-		print("Blocking paths for spinner")
-		print(i.rotation_degrees)
-		print(i.position)
+		path.freeAStarCell(get_position_from_rotation(int(i.rotation_degrees), i.position))
 		for dir in i.directions:
 			if i.rotation_degrees != dir:
-				match dir:
-					0:
-						map_node.get_node("TowerExclusion").occupyAStarCell(i.position+Vector2(0,-128))
-					90:
-						map_node.get_node("TowerExclusion").occupyAStarCell(i.position+Vector2(128,0))
-					180:
-						map_node.get_node("TowerExclusion").occupyAStarCell(i.position+Vector2(0,128))
-					270:
-						map_node.get_node("TowerExclusion").occupyAStarCell(i.position+Vector2(-128,0))
-				
+				path.occupyAStarCell(get_position_from_rotation(dir, i.position))
+
 
 func spawn_enemies(wave_data):
 	for i in wave_data:
 		var new_enemy = Enemy.instance()
 		new_enemy.connect("damage_town", self, "on_damage_town")
+		new_enemy.connect("died", self, "on_enemy_died")
 		map_node.get_node("Enemies").add_child(new_enemy, true)
-		yield(get_tree().create_timer(0.7), "timeout")
+		yield(get_tree().create_timer(i), "timeout")
+
+
+func on_enemy_died():
+	enemies_in_wave -= 1
 
 
 func on_damage_town(damage):
@@ -158,4 +172,3 @@ func verify_and_build():
 		
 		new_tower.position = build_location
 		map_node.get_node("Towers").add_child(new_tower, true)
-
