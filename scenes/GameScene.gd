@@ -15,6 +15,7 @@ signal game_finished(result)
 var map_node
 
 var is_spinning = false
+var played_wave_complete_sound = true
 
 var build_mode = false
 var build_valid = false
@@ -43,6 +44,9 @@ func _process(delta):
 		$UI/HUD/InfoBar/H/NextWaveButton.disabled = true
 	elif enemies_in_wave == 0:
 		$UI/HUD/InfoBar/H/NextWaveButton.visible = true
+		if not played_wave_complete_sound:
+			$WaveCompleteSound.play()
+			played_wave_complete_sound = true
 	else:
 		$UI/HUD/InfoBar/H/NextWaveButton.disabled = false
 		$UI/HUD/InfoBar/H/NextWaveButton.visible = false
@@ -66,6 +70,7 @@ func start_next_wave():
 	yield(get_tree().create_timer(3), "timeout")
 	set_spinner_paths()
 	is_spinning = false
+	played_wave_complete_sound = false
 	var wave_data = get_wave_data()
 	spawn_enemies(wave_data)
 
