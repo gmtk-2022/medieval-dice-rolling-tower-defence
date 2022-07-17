@@ -20,12 +20,44 @@ func _ready():
 	
 	for i in range(-1, size.x):
 		for j in range(-1, size.y):
-			if get_cellv(Vector2(i,j))!=-1:
+			var cell = get_cellv(Vector2(i,j))
+			if cell!=-1:
 				var idx=getAStarCellId(Vector2(i,j))
-				for vNeighborCell in [Vector2(i,j-1),Vector2(i,j+1),Vector2(i-1,j),Vector2(i+1,j)]:
+				for vNeighborCell in getNeighbours(i,j,cell):
 					var idxNeighbor=getAStarCellId(vNeighborCell)
 					if aStar.has_point(idxNeighbor):
 						aStar.connect_points(idx, idxNeighbor, false)
+
+
+func getNeighbours(i:int, j:int, cell:int):
+	var north = Vector2(i,j-1)
+	var south = Vector2(i,j+1)
+	var east = Vector2(i+1,j)
+	var west = Vector2(i-1,j)
+	
+	match (cell):
+		1:
+			return [east, west]
+		2:
+			return [east, west, south]
+		3:
+			return [north, east, south, west]
+		4:
+			return [north, south]
+		5:
+			return [north, east, west]
+		6:
+			return [south, east]
+		7:
+			return [north, east]
+		8:
+			return [west, south]
+		9:
+			return [north, west]
+		10:
+			return [north, west, south]
+		11:
+			return [north, east, south]
 
 func getAStarPath(vStartPosition:Vector2,vTargetPosition:Vector2):
 	var vCellStart = world_to_map(vStartPosition)
