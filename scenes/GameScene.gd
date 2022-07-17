@@ -14,13 +14,15 @@ signal game_finished(result)
 
 var map_node
 
+var is_spinning = false
+
 var build_mode = false
 var build_valid = false
 var build_tile
 var build_location
 var build_type
 
-var current_wave = 2
+var current_wave = 0
 var enemies_in_wave = 0
 
 var base_health = 100
@@ -37,9 +39,12 @@ func _process(delta):
 	if build_mode:
 		update_tower_preview()
 	
-	if enemies_in_wave == 0:
+	if is_spinning:
+		$UI/HUD/InfoBar/H/NextWaveButton.disabled = true
+	elif enemies_in_wave == 0:
 		$UI/HUD/InfoBar/H/NextWaveButton.visible = true
 	else:
+		$UI/HUD/InfoBar/H/NextWaveButton.disabled = false
 		$UI/HUD/InfoBar/H/NextWaveButton.visible = false
 
 
@@ -54,11 +59,13 @@ func _unhandled_input(event):
 ## Wave Functions
 ##
 func start_next_wave():
+	is_spinning = true
 	if len(map_node.waves) == current_wave:
 		emit_signal("game_finished", true)
 	spin_spinners()
 	yield(get_tree().create_timer(3), "timeout")
 	set_spinner_paths()
+	is_spinning = false
 	var wave_data = get_wave_data()
 	spawn_enemies(wave_data)
 
