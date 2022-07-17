@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/metalPot2.ogg-bada15f5772a27b430541c5f8e3fe332.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/effects/metalPot2.ogg"
+dest_files=[ "res://.import/metalPot2.ogg-bada15f5772a27b430541c5f8e3fe332.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

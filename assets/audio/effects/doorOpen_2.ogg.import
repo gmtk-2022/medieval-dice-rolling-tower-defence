@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/doorOpen_2.ogg-5241020f5cef22ba18f96f1d025d4fa7.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/effects/doorOpen_2.ogg"
+dest_files=[ "res://.import/doorOpen_2.ogg-5241020f5cef22ba18f96f1d025d4fa7.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

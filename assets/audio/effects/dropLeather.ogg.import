@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/dropLeather.ogg-0c5b6a75d45cfc7872b97b6f3fda92e9.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/effects/dropLeather.ogg"
+dest_files=[ "res://.import/dropLeather.ogg-0c5b6a75d45cfc7872b97b6f3fda92e9.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

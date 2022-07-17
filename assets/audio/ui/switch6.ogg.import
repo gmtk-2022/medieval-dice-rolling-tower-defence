@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/switch6.ogg-84fc6610851394ed76111ff814d8bdc2.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/ui/switch6.ogg"
+dest_files=[ "res://.import/switch6.ogg-84fc6610851394ed76111ff814d8bdc2.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

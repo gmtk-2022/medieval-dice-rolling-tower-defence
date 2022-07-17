@@ -1,8 +1,8 @@
 extends Node
 
 
-export (PackedScene) var GameScene
 export (PackedScene) var MainMenu
+export (PackedScene) var GameScene
 
 
 func _ready():
@@ -11,7 +11,10 @@ func _ready():
 
 func load_main_menu():
 	$MainMenu/M/VB/NewGame.connect("pressed", self, "on_new_game_pressed")
+	$MainMenu/M/VB/Settings.connect("pressed", self, "on_settings_pressed")
 	$MainMenu/M/VB/Quit.connect("pressed", self, "on_quit_pressed")
+	
+	$Settings/M/VB/Back.connect("pressed", self, "on_settings_back_pressed")
 
 
 func on_new_game_pressed():
@@ -19,6 +22,16 @@ func on_new_game_pressed():
 	var game_scene = GameScene.instance()
 	game_scene.connect("game_finished", self, "on_game_finished")
 	add_child(game_scene)
+
+
+func on_settings_pressed():
+	$MainMenu.visible = false
+	$Settings.visible = true
+
+
+func on_settings_back_pressed():
+	$MainMenu.visible = true
+	$Settings.visible = false
 
 
 func on_quit_pressed():

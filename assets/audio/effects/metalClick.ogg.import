@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/metalClick.ogg-cbaa00074d651822aac451e98b8906ee.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/effects/metalClick.ogg"
+dest_files=[ "res://.import/metalClick.ogg-cbaa00074d651822aac451e98b8906ee.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

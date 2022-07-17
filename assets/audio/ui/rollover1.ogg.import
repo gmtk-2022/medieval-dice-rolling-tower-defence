@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/rollover1.ogg-c68e72fe51250c95ec562c988a07b1a2.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/ui/rollover1.ogg"
+dest_files=[ "res://.import/rollover1.ogg-c68e72fe51250c95ec562c988a07b1a2.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

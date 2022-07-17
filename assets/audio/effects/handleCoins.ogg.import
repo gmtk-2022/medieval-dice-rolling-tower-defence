@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/handleCoins.ogg-0206e82c08f122b2c89af29491eb971f.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/effects/handleCoins.ogg"
+dest_files=[ "res://.import/handleCoins.ogg-0206e82c08f122b2c89af29491eb971f.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

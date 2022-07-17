@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/cloth4.ogg-9b28c0e9e17da99dfed7b6269f93a139.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/effects/cloth4.ogg"
+dest_files=[ "res://.import/cloth4.ogg-9b28c0e9e17da99dfed7b6269f93a139.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

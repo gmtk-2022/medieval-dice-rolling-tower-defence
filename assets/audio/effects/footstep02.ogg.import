@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/footstep02.ogg-af5f50641bbb610b49e8fcfc8d9eed01.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/effects/footstep02.ogg"
+dest_files=[ "res://.import/footstep02.ogg-af5f50641bbb610b49e8fcfc8d9eed01.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

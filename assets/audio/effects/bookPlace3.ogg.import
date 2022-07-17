@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/bookPlace3.ogg-3d7ab09f509a1cece9659a8d9cb910a5.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/effects/bookPlace3.ogg"
+dest_files=[ "res://.import/bookPlace3.ogg-3d7ab09f509a1cece9659a8d9cb910a5.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

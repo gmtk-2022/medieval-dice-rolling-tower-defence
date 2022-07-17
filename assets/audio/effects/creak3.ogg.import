@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/creak3.ogg-a177d1711ee7cebecea3bb01af8ac136.oggstr"
+
+[deps]
+
+source_file="res://assets/audio/effects/creak3.ogg"
+dest_files=[ "res://.import/creak3.ogg-a177d1711ee7cebecea3bb01af8ac136.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0
